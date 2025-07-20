@@ -1,7 +1,7 @@
 {
   "name": "pablojp/php-afip-ws",
   "description": "Librería PHP para interactuar con el webservice de AFIP (Argentina -> factura electrónica).",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "library",
   "keywords": [
     "afip",

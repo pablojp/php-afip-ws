@@ -27,6 +27,118 @@ class FacturaConItemsTest extends \PHPUnit\Framework\TestCase
     }
 
     //Test ejemplo de monotributista a monotributista, en los detalles existe tipo de iva (10.5% y 0%)
+    public function test_crear_factura_sin_condicionIVAReceptorId_debe_fallar(): void
+    {
+        $this->expectException(\Exception::class);
+        
+        $arrayItems = [
+            'item' => [
+                [
+                    'unidadesMtx' => 2,
+                    'codigoMtx' => '111',
+                    'codigo' => 'P0001',
+                    'descripcion' => 'descripcion1',
+                    'cantidad' => 1,
+                    'codigoUnidadMedida' => 7,
+                    'precioUnitario' => 100,
+                    'importeBonificacion' => 0,
+                    'codigoCondicionIVA' => 5, // 21%
+                    'importeIVA' => 21,
+                    'importeItem' => 121,
+                ],
+            ],
+        ];
+
+        $arraySubtotalesIVA = [
+            'subtotalIVA' => [
+                [
+                    'codigoIva' => 5,
+                    'importe' => 21,
+                ],
+            ],
+        ];
+
+        $datosFactura = $this->getDatosFactura(1, 121, 100, 0, 100, 0, $arrayItems, $arraySubtotalesIVA);
+        unset($datosFactura->condicionIVAReceptorId);
+        $this->factura->datos = $datosFactura;
+        
+        $this->factura->crearComprobante();
+    }
+
+    public function test_crear_factura_con_condicionIVAReceptorId_invalido_debe_fallar(): void
+    {
+        $this->expectException(\Exception::class);
+        
+        $arrayItems = [
+            'item' => [
+                [
+                    'unidadesMtx' => 2,
+                    'codigoMtx' => '111',
+                    'codigo' => 'P0001',
+                    'descripcion' => 'descripcion1',
+                    'cantidad' => 1,
+                    'codigoUnidadMedida' => 7,
+                    'precioUnitario' => 100,
+                    'importeBonificacion' => 0,
+                    'codigoCondicionIVA' => 5, // 21%
+                    'importeIVA' => 21,
+                    'importeItem' => 121,
+                ],
+            ],
+        ];
+
+        $arraySubtotalesIVA = [
+            'subtotalIVA' => [
+                [
+                    'codigoIva' => 5,
+                    'importe' => 21,
+                ],
+            ],
+        ];
+
+        $datosFactura = $this->getDatosFactura(1, 121, 100, 0, 100, 0, $arrayItems, $arraySubtotalesIVA);
+        $datosFactura->condicionIVAReceptorId = 999; // Valor inválido
+        $this->factura->datos = $datosFactura;
+        
+        $this->factura->crearComprobante();
+    }
+
+    public function test_crear_factura_con_condicionIVAReceptorId_valido(): void
+    {
+        $arrayItems = [
+            'item' => [
+                [
+                    'unidadesMtx' => 2,
+                    'codigoMtx' => '111',
+                    'codigo' => 'P0001',
+                    'descripcion' => 'descripcion1',
+                    'cantidad' => 1,
+                    'codigoUnidadMedida' => 7,
+                    'precioUnitario' => 100,
+                    'importeBonificacion' => 0,
+                    'codigoCondicionIVA' => 5, // 21%
+                    'importeIVA' => 21,
+                    'importeItem' => 121,
+                ],
+            ],
+        ];
+
+        $arraySubtotalesIVA = [
+            'subtotalIVA' => [
+                [
+                    'codigoIva' => 5,
+                    'importe' => 21,
+                ],
+            ],
+        ];
+
+        $this->factura->datos = $this->getDatosFactura(1, 121, 100, 0, 100, 0, $arrayItems, $arraySubtotalesIVA);
+        $this->factura->datos->condicionIVAReceptorId = 1; // Responsable Inscripto
+        
+        $result = $this->factura->crearComprobante();
+        $this->assertNotEmpty($result->CAE);
+    }
+
     public function tests_mono_a_mono(): void
     {
         //@@@@@@@@@@@DETAILS
@@ -481,6 +593,7 @@ class FacturaConItemsTest extends \PHPUnit\Framework\TestCase
             'importeSubtotal' => $importeSubtotal,
             'importeIVA' => 0,
             'importeTotal' => $importeTotal,
+            'condicionIVAReceptorId' => 1, // 1: Responsable Inscripto
             'codigoTipoAutorizacion' => null,
             'observaciones' => null,
             'fechaServicioDesde' => null,

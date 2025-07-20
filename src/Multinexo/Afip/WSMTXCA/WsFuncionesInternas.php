@@ -272,9 +272,9 @@ class WsFuncionesInternas
         $comprobante = [
             'codigoTipoComprobante' => $factura->codigoComprobante,
             'numeroPuntoVenta' => $factura->puntoVenta,
-            'numeroComprobante' => $factura->numeroComprobante,
-            'fechaEmision' => $factura->fechaEmision,
-            'codigoTipoAutorizacion' => $factura->codigoTipoAutorizacion,
+            'fechaEmision' => $factura->fechaComprobante,
+            'condicionIVAReceptorId' => $factura->condicionIVAReceptorId,
+            'codigoTipoAutorizacion' => 'A', // A: CAEA - E: CAEmision,
             'codigoTipoDocumento' => $factura->codigoDocumento,
             'numeroDocumento' => $factura->numeroDocumento,
             'importeGravado' => $importeGravado,

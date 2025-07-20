@@ -264,6 +264,7 @@ class WsFuncionesInternas
                     'ImpIVA' => $factura->importeIVA,
                     'MonId' => $factura->codigoMoneda,
                     'MonCotiz' => $factura->cotizacionMoneda,
+                    'CondicionIVAReceptorId' => $factura->condicionIVAReceptorId,
                 ],
             ],
         ];

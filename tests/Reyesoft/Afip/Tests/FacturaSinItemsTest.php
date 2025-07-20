@@ -90,6 +90,37 @@ class FacturaSinItemsTest extends \PHPUnit\Framework\TestCase
         $this->assertNotEmpty($result->CAE);
     }
 
+    public function test_crear_factura_sin_condicionIVAReceptorId_debe_fallar(): void
+    {
+        $this->expectException(\Exception::class);
+        
+        $datosFactura = $this->getDatosFactura(1, 200.00, 0, 0, 200.00, 0, null);
+        unset($datosFactura->condicionIVAReceptorId);
+        $this->factura->datos = $datosFactura;
+        
+        $this->factura->crearComprobante();
+    }
+
+    public function test_crear_factura_con_condicionIVAReceptorId_invalido_debe_fallar(): void
+    {
+        $this->expectException(\Exception::class);
+        
+        $datosFactura = $this->getDatosFactura(1, 200.00, 0, 0, 200.00, 0, null);
+        $datosFactura->condicionIVAReceptorId = 999; // Valor inválido
+        $this->factura->datos = $datosFactura;
+        
+        $this->factura->crearComprobante();
+    }
+
+    public function test_crear_factura_con_condicionIVAReceptorId_valido(): void
+    {
+        $this->factura->datos = $this->getDatosFactura(1, 200.00, 0, 0, 200.00, 0, null);
+        $this->factura->datos->condicionIVAReceptorId = 1; // Responsable Inscripto
+        
+        $result = $this->factura->crearComprobante();
+        $this->assertNotEmpty($result->CAE);
+    }
+
     public function test_crear_factura_sin_items_con_array_iva(): void
     {
         $arraySubtotalesIVA = [
@@ -195,6 +226,7 @@ class FacturaSinItemsTest extends \PHPUnit\Framework\TestCase
             'importeSubtotal' => $importeSubtotal,
             'importeIVA' => $importeIVA,
             'importeTotal' => $importeTotal,
+            'condicionIVAReceptorId' => 1, // 1: Responsable Inscripto
             'fechaServicioDesde' => '20160316',
             'fechaServicioHasta' => '20160316',
             'fechaVencimientoPago' => '20160316',

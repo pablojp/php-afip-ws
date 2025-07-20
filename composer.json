@@ -1,6 +1,7 @@
 {
-  "name": "multinexo/php-afip-ws",
+  "name": "pablojp/php-afip-ws",
   "description": "Librería PHP para interactuar con el webservice de AFIP (Argentina -> factura electrónica).",
+  "version": "1.0.1",
   "type": "library",
   "keywords": [
     "afip",
@@ -9,7 +10,7 @@
     "webservice",
     "php"
   ],
-  "homepage": "https://github.com/multinexo/php-afip-ws",
+  "homepage": "https://github.com/pablojp/php-afip-ws",
   "license": "MIT",
   "authors": [
     {

@@ -18,6 +18,7 @@ use Multinexo\Afip\WSMTXCA\WsFuncionesInternas as WsmtxcaFunc;
 use Multinexo\Afip\WSMTXCA\WsParametros as FeConItemsParam;
 use Multinexo\Afip\WSPN3\WsFuncionesInternas as Wspn3Func;
 use Respect\Validation\Exceptions\NestedValidationException;
+use Multinexo\Afip\Constants\CondicionesIVA;
 use Respect\Validation\Validator as v;
 
 /**
@@ -52,6 +53,7 @@ trait Validaciones
                     'codigoComprobante' => v::in($codComprobantes),
                     'puntoVenta' => v::in($puntosVenta), // fe s/item?
 //                    'puntoVenta' => v::notEmpty(),
+                    'condicionIVAReceptorId' => v::notEmpty()->intVal()->in(CondicionesIVA::ids()),
                     'cantidadRegistros' => v::notEmpty()->intVal()->between(1, 9999),
                     'codigoConcepto' => v::in(['1', '2', '3']),
                     'codigoDocumento' => v::in($codDocumento),

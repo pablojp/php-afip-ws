@@ -8,17 +8,17 @@ namespace Multinexo\Afip\Constants;
 class CondicionesIVA
 {
     // Constantes para los IDs de las condiciones de IVA
-    public const RESPONSABLE_INSCRIPTO = 1;
-    public const RESPONSABLE_MONOTRIBUTO = 6;
-    public const MONOTRIBUTISTA_SOCIAL = 13;
-    public const MONOTRIBUTO_INDEPENDIENTE = 16;
-    public const SUJETO_EXENTO = 4;
-    public const CONSUMIDOR_FINAL = 5;
-    public const NO_CATEGORIZADO = 7;
-    public const PROVEEDOR_EXTERIOR = 8;
-    public const CLIENTE_EXTERIOR = 9;
-    public const IVA_LIBERADO = 10;
-    public const IVA_NO_ALCANZADO = 15;
+    const RESPONSABLE_INSCRIPTO = 1;
+    const RESPONSABLE_MONOTRIBUTO = 6;
+    const MONOTRIBUTISTA_SOCIAL = 13;
+    const MONOTRIBUTO_INDEPENDIENTE = 16;
+    const SUJETO_EXENTO = 4;
+    const CONSUMIDOR_FINAL = 5;
+    const NO_CATEGORIZADO = 7;
+    const PROVEEDOR_EXTERIOR = 8;
+    const CLIENTE_EXTERIOR = 9;
+    const IVA_LIBERADO = 10;
+    const IVA_NO_ALCANZADO = 15;
     
     /**
      * Obtiene todas las condiciones de IVA con su información completa

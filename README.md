@@ -16,6 +16,44 @@ composer require multinexo/php-afip-ws
 ```php
 	// @todo: make an example
 ```
+
+## Condición frente al IVA del receptor en WSFEv1
+
+Al crear un comprobante, informar `condicionIVAReceptorId` en los datos de la
+factura. Por ejemplo, para un receptor consumidor final:
+
+```php
+$factura->datos->condicionIVAReceptorId = \Multinexo\Afip\Constants\CondicionesIVA::CONSUMIDOR_FINAL;
+```
+
+`parseFacturaArray()` lo convierte a `CondicionIVAReceptorId`. El WSDL local
+`src/Multinexo/Afip/WSFE/wsfe.wsdl` también debe declarar el campo: de lo
+contrario, `SoapClient` lo omite al serializar, aunque esté presente en PHP.
+La declaración se incorpora a `FEDetRequest`, compartido por las solicitudes
+CAE y la rendición de comprobantes CAEA. Su tipo, posición y `minOccurs="0"`
+coinciden con el [WSDL oficial de ARCA](https://servicios1.afip.gov.ar/wsfev1/service.asmx?WSDL);
+la obligatoriedad fiscal se valida aparte del esquema XML.
+
+La condición debe corresponder al receptor y ser compatible con la clase del
+comprobante. Esta corrección de serialización no supone una actualización
+integral de todos los campos o requisitos de CAEA.
+
+Para comprobar el XML generado sin certificados, Composer ni conexión a ARCA
+(requiere PHP con las extensiones `soap` y `dom`):
+
+```bash
+php tests/offline/wsfe-iva-receptor.php
+```
+
+La prueba cubre CAE con condiciones 5 y 1, y la serialización de la condición 5
+en la rendición CAEA. Intercepta el transporte SOAP y usa datos ficticios;
+no verifica aceptación fiscal ni emite comprobantes.
+
+Al desplegar, la aplicación consumidora debe instalar una versión o revisión
+que incluya este WSDL y actualizar su `composer.lock`. Si PHP mantiene una
+copia del WSDL en caché, debe renovarse antes de verificar el envío. Completar
+la validación en homologación antes de usar la revisión en producción.
+
 ## Obtención de certificado CRT
 **Una aclaración importante**, hay dos modos para usar los Web Services (WS),
 uno es el modo testing o desarrollo,
